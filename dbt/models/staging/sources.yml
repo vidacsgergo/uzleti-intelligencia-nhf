@@ -1,0 +1,13 @@
+# A dbt bemeneti forrasai: a DuckDB raw semajaban levo tablak,
+# amelyeket a Python pipeline toltott be.
+version: 2
+
+sources:
+  - name: raw
+    description: "Nyers, egysegesitett adatok a Python pipeline-bol."
+    schema: raw
+    tables:
+      - name: delays
+        description: "Egyseges kesesi esemenyek (bus + streetcar)."
+      - name: codes
+        description: "TTC okkod-szotar (code + description, modonkent)."
