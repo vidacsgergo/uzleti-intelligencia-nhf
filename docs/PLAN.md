@@ -192,5 +192,25 @@ Minden lépés végén van valami, amit futtatni/ellenőrizni tudunk.
 
 ## 13. Nyitott kérdések (menet közben rögzítjük)
 - Predikció pontos célváltozója (regresszió vs. klasszifikáció) — M2 után.
-- Streetcar route-oszlop pontos neve — M1 extractnál derül ki.
-- Alap adatablak évei (2023–2025 javaslat) — M1 előtt véglegesítjük.
+- Alap adatablak évei: **2024–2025** (véglegesítve).
+
+## 14. M1 tanulságai – forrásséma-eltérések (M2-höz)
+
+Élesen letöltve kiderült, hogy a források oszlopnevei és tartalma eltérnek
+korszakonként/módonként. A raw réteg (M2) egységesítésének ezt kell kezelnie:
+
+| Egységes mező | Bus 2024 (régi XLSX) | Streetcar 2025 (új CSV) |
+|---|---|---|
+| `route` | `Route` | `Line` |
+| `location` | `Location` | `Station` |
+| `cause` | `Incident` (itt leírás-szöveg, pl. "Vision") | `Code` (itt kód, pl. "MTSAN") |
+| `direction` | `Direction` | `Bound` |
+| (elhagyandó) | – | `_id` (datastore belső sorszám) |
+
+Fontos: az **okkód-oszlop tartalma is eltér** — a régi XLSX-ekben gyakran a
+leírás áll, a 2025+ CSV-ben a kód. Az okkód-feloldásnál (M3) ezt kezelni kell:
+vagy kód szerint joinolunk (ahol kód van), vagy leírás szerint illesztünk.
+
+A stage rétegben minden oszlopot **szövegként** olvasunk (`dtype=str`), mert a
+régi XLSX-ek vegyes típusú oszlopokat tartalmaznak (pl. `Route`: `102` és
+`"LINE 2"`). A típuskonverzió M2-ben, kontrolláltan történik.
