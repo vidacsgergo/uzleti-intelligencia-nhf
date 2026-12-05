@@ -236,3 +236,19 @@ csak a módot jelzi).
 **Encoding-hiba a leírásokban:** a nyers szótárban a hosszú kötőjel (–)
 helyenként `â`-ként jelenik meg (pl. `ASSAULT â EMPLOYEE`). Ezt a raw/dbt
 rétegben tisztítjuk (M2/M3), a stage a nyershez közeli marad.
+
+## 16. M2 bemeneti tények (adatfeltárásból)
+
+- **Típusok forrásonként eltérnek:** streetcar 2025-ben `Min Delay/Min Gap/
+  Vehicle` már `int64`, bus 2024-ben szöveg. → mindent explicit
+  `pd.to_numeric(errors="coerce")`-szel konvertálunk, típust nem feltételezünk.
+- **Dátum/idő:** bus `Date`=`2024-01-01 00:00:00`, streetcar `Date`=`2025-01-01`;
+  mindkettőnél külön `Time`=`HH:MM`. → `event_ts = Date dátumrésze + Time`.
+- **Hiányzó értékek:** `Route/Line`, `Direction/Bound`, ritkán `Code`.
+  → "Unknown"-ra cseréljük (ne legyen NULL a dimenziókulcsokban).
+- **`Bound` adathibák:** `N/S/E/W` mellett `8`, `B` is előfordul.
+  → a nem `N/S/E/W` értéket "Unknown"-ra normáljuk.
+- **Duplikátumok:** bus 198, streetcar 20 teljesen azonos sor. → dedup.
+- **`_id` oszlop** csak a streetcar (datastore) forrásban van. → eldobjuk.
+- **`Min Delay/Gap` max 999** – gyanús helykitöltő, nem dobjuk el automatikusan,
+  az elemzésnél (M3/M6) nézzük meg, torzít-e.
