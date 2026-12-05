@@ -1,0 +1,35 @@
+# Toronto Transit Pulse – szolgáltatások együttese.
+#
+# Ez egyelőre CSONTVÁZ. A valódi szolgáltatásokat (Airflow, Superset)
+# a megfelelő mérföldkőnél (M5, M6) adjuk hozzá, amikor már értjük,
+# mit kötünk be. Most csak annyit tartalmaz, hogy a
+# `docker compose config` hibátlanul lefusson.
+#
+# Közös elvek:
+# - minden szolgáltatás ugyanazt a `./data` mappát látja (köztes Parquet
+#   fájlok + a DuckDB tárház itt él), így adatot tudnak átadni egymásnak.
+# - a konfiguráció a `.env` fájlból jön (lásd .env.example).
+
+services:
+  # Ideiglenes placeholder, hogy a Compose-fájl érvényes legyen.
+  # Az M1 mérföldkőnél ezt váltja a pipeline/Airflow futtatókörnyezete.
+  project-shell:
+    image: python:3.11-slim
+    container_name: ttpulse-shell
+    working_dir: /opt/project
+    volumes:
+      - ./:/opt/project
+    env_file:
+      - .env
+    # Nem indul el magától; kézzel futtatható:
+    #   docker compose run --rm project-shell bash
+    profiles:
+      - manual
+    command: ["sleep", "infinity"]
+
+volumes:
+  # A DuckDB tárház és a köztes fájlok a host ./data mappájában élnek,
+  # ezért itt most nincs szükség külön nevesített volume-ra.
+  # (Ezt a szakaszt később bővíthetjük, ha pl. Postgres metaadat-DB kell.)
+  placeholder:
+    driver: local
