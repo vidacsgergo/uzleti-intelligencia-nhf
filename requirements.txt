@@ -1,0 +1,16 @@
+# Adatfeldolgozás
+pandas==2.2.3
+pyarrow==18.1.0        # Parquet írás/olvasás a pandashoz
+openpyxl==3.1.5        # a regi TTC evek XLSX fajljainak olvasasa
+
+# Letöltés / API-hívás
+requests==2.32.3
+
+# Analitikus tárház
+duckdb==1.1.3
+
+# Gépi tanulás (kesobb, M4-ben hasznaljuk)
+scikit-learn==1.5.2
+
+# Tesztelés
+pytest==8.3.4

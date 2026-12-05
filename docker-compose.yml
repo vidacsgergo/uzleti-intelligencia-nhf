@@ -14,18 +14,19 @@ services:
   # Ideiglenes placeholder, hogy a Compose-fájl érvényes legyen.
   # Az M1 mérföldkőnél ezt váltja a pipeline/Airflow futtatókörnyezete.
   project-shell:
-    image: python:3.11-slim
+    build: .
+    image: ttpulse-pipeline
     container_name: ttpulse-shell
     working_dir: /opt/project
     volumes:
       - ./:/opt/project
     env_file:
       - .env
-    # Nem indul el magától; kézzel futtatható:
-    #   docker compose run --rm project-shell bash
+    # Nem indul el magatol; kezzel futtathato:
+    #   docker compose run --rm project-shell python -c "..."
     profiles:
       - manual
-    command: ["sleep", "infinity"]
+    command: [ "sleep", "infinity" ]
 
 volumes:
   # A DuckDB tárház és a köztes fájlok a host ./data mappájában élnek,
