@@ -214,3 +214,25 @@ vagy kód szerint joinolunk (ahol kód van), vagy leírás szerint illesztünk.
 A stage rétegben minden oszlopot **szövegként** olvasunk (`dtype=str`), mert a
 régi XLSX-ek vegyes típusú oszlopokat tartalmaznak (pl. `Route`: `102` és
 `"LINE 2"`). A típuskonverzió M2-ben, kontrolláltan történik.
+
+## 15. Okkód-kategorizálás (M3-ban, dbt-ben)
+
+A szótárban csak `code` + `description` van, kész kategória nincs. A
+kategóriát a dbt dimenzióépítéskor (`dim_cause`) képezzük (nem az extractban),
+mert ez üzleti transzformáció. A szabály a TTC kódrendszer belső logikáját
+követi: a kód **első betűje** a kategóriacsalád (a 2. betű F=bus / T=streetcar
+csak a módot jelzi).
+
+| Kategória | Szabály |
+|---|---|
+| Weather | a leírás tartalmazza: "WEATHER" (elsobbseget elvez) |
+| Mechanical | kód `E`-vel kezdődik |
+| Operations | kód `M`-mel kezdődik |
+| Infrastructure | kód `P`-vel kezdődik |
+| Security | kód `S`-sel kezdődik |
+| Transportation | kód `T`-vel kezdődik |
+| Other | minden egyéb |
+
+**Encoding-hiba a leírásokban:** a nyers szótárban a hosszú kötőjel (–)
+helyenként `â`-ként jelenik meg (pl. `ASSAULT â EMPLOYEE`). Ezt a raw/dbt
+rétegben tisztítjuk (M2/M3), a stage a nyershez közeli marad.
