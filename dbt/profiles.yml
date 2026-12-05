@@ -1,0 +1,11 @@
+# A 'ttpulse' profil: hogyan csatlakozzon a dbt a tarhazhoz.
+ttpulse:
+  target: dev           # alapertelmezett kornyezet
+  outputs:
+    dev:
+      type: duckdb
+      # A tarhazfajl a konteineren beluli utvonalon (lasd .env: DUCKDB_PATH).
+      path: "{{ env_var('DUCKDB_PATH', '/opt/project/data/warehouse.duckdb') }}"
+      # A raw semaban levo tablakat forraskent erjuk el (lasd sources.yml).
+      schema: dwh
+      threads: 4

@@ -28,6 +28,24 @@ services:
       - manual
     command: [ "sleep", "infinity" ]
 
+  # dbt futtatasa a DuckDB tarhazon. Ugyanabbol az image-bol epul, mint a
+  # pipeline. A munkakonyvtar es a profiles-dir elore be van allitva, igy
+  # a parancs csak: docker compose run --rm dbt build
+  dbt:
+    build: .
+    image: ttpulse-pipeline
+    container_name: ttpulse-dbt
+    working_dir: /opt/project/dbt
+    environment:
+      DBT_PROFILES_DIR: /opt/project/dbt
+    volumes:
+      - ./:/opt/project
+    env_file:
+      - .env
+    profiles:
+      - manual
+    entrypoint: [ "dbt" ]
+
 volumes:
   # A DuckDB tárház és a köztes fájlok a host ./data mappájában élnek,
   # ezért itt most nincs szükség külön nevesített volume-ra.
