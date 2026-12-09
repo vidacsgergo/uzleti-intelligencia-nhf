@@ -1,0 +1,103 @@
+# A csillagsema modelljeinek dokumentacioja es adattesztjei.
+# A dbt ezekbol automatikusan SQL-teszteket general (dbt test).
+version: 2
+
+models:
+  # ---------- Dimenziok: elsodleges kulcs egyedi es nem null ----------
+  - name: dim_date
+    columns:
+      - name: date_key
+        tests: [not_null, unique]
+
+  - name: dim_time
+    columns:
+      - name: time_key
+        tests: [not_null, unique]
+
+  - name: dim_mode
+    columns:
+      - name: mode_key
+        tests: [not_null, unique]
+
+  - name: dim_route
+    columns:
+      - name: route_key
+        tests: [not_null, unique]
+
+  - name: dim_location
+    columns:
+      - name: location_key
+        tests: [not_null, unique]
+
+  - name: dim_cause
+    columns:
+      - name: cause_key
+        tests: [not_null, unique]
+      - name: cause_category
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Weather', 'Mechanical', 'Operations', 'Infrastructure', 'Security', 'Transportation', 'Other']
+
+  - name: dim_weather
+    columns:
+      - name: weather_key
+        tests: [not_null, unique]
+
+  # ---------- Tenytabla: kulcsok nem null + referencialis integritas ----------
+  - name: fact_delay
+    columns:
+      - name: delay_key
+        tests: [not_null, unique]
+
+      - name: date_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+
+      - name: time_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_time')
+              field: time_key
+
+      - name: mode_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_mode')
+              field: mode_key
+
+      - name: route_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_route')
+              field: route_key
+
+      - name: location_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_location')
+              field: location_key
+
+      - name: cause_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_cause')
+              field: cause_key
+
+      - name: weather_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_weather')
+              field: weather_key
+
+      - name: min_delay
+        tests: [not_null]
