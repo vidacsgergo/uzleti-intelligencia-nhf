@@ -11,3 +11,5 @@ sources:
         description: "Egyseges kesesi esemenyek (bus + streetcar)."
       - name: codes
         description: "TTC okkod-szotar (code + description, modonkent)."
+      - name: weather
+        description: "Orankenti Toronto idojaras (homerseklet, csapadek, ho)."

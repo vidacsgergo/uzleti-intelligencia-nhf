@@ -223,6 +223,12 @@ mert ez üzleti transzformáció. A szabály a TTC kódrendszer belső logikáj�
 követi: a kód **első betűje** a kategóriacsalád (a 2. betű F=bus / T=streetcar
 csak a módot jelzi).
 
+**M3.4 pontosítás:** a kategóriát a kód **első betűjéből** képezzük közvetlenül
+(regex `[A-Z][A-Z0-9]{1,5}`), NEM a szótári joinból. Ok: a streetcar késés-adat
+bus-kódokat is tartalmaz (pl. `EF...`), amik a streetcar szótárban nincsenek,
+így a join "Other"-t adna. A szótárt csak a leíráshoz használjuk. A bus régi
+XLSX kész címkéit (12 db) kézi leképezés sorolja a közös kategóriákba.
+
 | Kategória | Szabály |
 |---|---|
 | Weather | a leírás tartalmazza: "WEATHER" (elsobbseget elvez) |

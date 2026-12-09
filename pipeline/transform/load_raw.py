@@ -1,10 +1,11 @@
 """Raw reteg betoltese a DuckDB tarhazba.
 
-A raw Parquet fajlokat (delays + codes) a DuckDB `raw` semajaba toltjuk,
-hogy a kovetkezo reteg (dbt) SQL-bol elerje oket. A DuckDB kozvetlenul tud
-Parquet-et olvasni, igy a betoltes egy egyszeru CREATE OR REPLACE TABLE.
+A raw/stage Parquet fajlokat (delays + codes + weather) a DuckDB `raw`
+semajaba toltjuk, hogy a kovetkezo reteg (dbt) SQL-bol elerje oket.
 
 Idempotens: akarhanyszor fut, ugyanaz az eredmeny (nem duplazodik az adat).
+A weathernel az osszes stage-fajlt beolvassuk es idobelyeg szerint
+deduplikaljuk, igy a tobbszori letoltes sem okoz atfedest.
 """
 
 from __future__ import annotations
@@ -15,12 +16,13 @@ import duckdb
 
 
 def load_raw(duckdb_path: Path, raw_dir: Path, stage_dir: Path) -> None:
-    """Betolti a raw.delays es raw.codes tablakat a DuckDB tarhazba."""
+    """Betolti a raw.delays, raw.codes es raw.weather tablakat a tarhazba."""
     duckdb_path = Path(duckdb_path)
     duckdb_path.parent.mkdir(parents=True, exist_ok=True)
 
     delays_parquet = Path(raw_dir) / "delays.parquet"
     codes_parquet = Path(stage_dir) / "codes" / "code_descriptions.parquet"
+    weather_glob = str(Path(stage_dir) / "weather" / "*.parquet")
 
     if not delays_parquet.exists():
         raise FileNotFoundError(f"Hianyzik: {delays_parquet}")
@@ -31,7 +33,6 @@ def load_raw(duckdb_path: Path, raw_dir: Path, stage_dir: Path) -> None:
     try:
         con.execute("CREATE SCHEMA IF NOT EXISTS raw")
 
-        # A read_parquet SQL-fuggvennyel kozvetlenul a fajlbol toltunk.
         con.execute(
             "CREATE OR REPLACE TABLE raw.delays AS "
             "SELECT * FROM read_parquet(?)",
@@ -42,10 +43,20 @@ def load_raw(duckdb_path: Path, raw_dir: Path, stage_dir: Path) -> None:
             "SELECT * FROM read_parquet(?)",
             [str(codes_parquet)],
         )
+        # Weather: az osszes stage-fajl, idobelyeg szerint deduplikalva.
+        # A QUALIFY az ablakfuggveny eredmenyere szur: oranként egy sort tartunk.
+        con.execute(
+            "CREATE OR REPLACE TABLE raw.weather AS "
+            "SELECT * FROM read_parquet(?, union_by_name=true) "
+            "QUALIFY row_number() OVER (PARTITION BY time ORDER BY _loaded_at DESC) = 1",
+            [weather_glob],
+        )
 
-        # Rovid visszajelzes a betoltott sorokrol.
         delays_n = con.execute("SELECT count(*) FROM raw.delays").fetchone()[0]
         codes_n = con.execute("SELECT count(*) FROM raw.codes").fetchone()[0]
-        print(f"raw.delays: {delays_n} sor | raw.codes: {codes_n} sor")
+        weather_n = con.execute(
+            "SELECT count(*) FROM raw.weather").fetchone()[0]
+        print(
+            f"raw.delays: {delays_n} | raw.codes: {codes_n} | raw.weather: {weather_n}")
     finally:
         con.close()
