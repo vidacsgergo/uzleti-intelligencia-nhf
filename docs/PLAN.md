@@ -252,3 +252,12 @@ rétegben tisztítjuk (M2/M3), a stage a nyershez közeli marad.
 - **`_id` oszlop** csak a streetcar (datastore) forrásban van. → eldobjuk.
 - **`Min Delay/Gap` max 999** – gyanús helykitöltő, nem dobjuk el automatikusan,
   az elemzésnél (M3/M6) nézzük meg, torzít-e.
+
+## 17. Napszak-definíció forrása (dim_time)
+
+A csúcsidők a City of Toronto hivatalos közlekedési definícióját követik
+(peak: hétköznap reggel a nap kezdetétől 08:59-ig, délután 15:00–18:59),
+forrás: Toronto Waterfront Transit Network Plan háttéranyag
+(toronto.ca/legdocs/mmis/2018/ex/bgrd/backgroundfile-110750.pdf). A TTC
+hálózat tipikusan ~6:00-tól pörög fel (transittoronto.ca). Besorolás:
+Night 0–5, Morning rush 6–8, Midday 9–14, Afternoon rush 15–18, Evening 19–23.
