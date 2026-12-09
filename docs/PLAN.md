@@ -126,6 +126,17 @@ kategória leképezés, forrás-join (késés ↔ időjárás idő szerint), agg
 - A predikciók külön táblába kerülnek a dwh-ban, Superset ebből olvas
   (predikció vs. tény nézet).
 
+### M4 döntések (adatfeltárásból véglegesítve)
+- **Feladat:** klasszifikáció. Cél: `is_significant = (min_delay >= 20)`.
+  A 20 perc a p75 (felső negyed), ~26% pozitív arány → jól kiegyensúlyozott.
+- **Tanító adat:** csak valódi késések (`min_delay > 0`). A 0 perces események
+  (~12 500) nem valódi késések (követési rés / nullára kerekítés), ezek
+  hígítanák a jelet; a `fact_delay`-ben maradnak, de a tanításból kimaradnak.
+- **Jellemzők:** mód, napszak, hétvége, évszak, hőmérséklet-sáv, csapadék (bool),
+  hó (bool), ok-kategória, útvonal. Kategorikusak one-hot kódolással.
+- **Kimenet:** `dwh.pred_delay` tábla (esemény-szintű valószínűség + címke),
+  a Superset "predikció vs. tény" és "legkockázatosabb" nézethez.
+
 ## 9. Riportok / dashboardok (Superset)
 1. **Megbízhatósági dashboard** – KPI-k (átl. késés, késésszám, legrosszabb
    útvonalak), szűrés mód/időszak/ok szerint.
