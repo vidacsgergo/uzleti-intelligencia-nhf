@@ -1,0 +1,11 @@
+# A predikcio tablaja a dbt-n kivulrol jon (Python/scikit-learn irja a
+# dwh.pred_delay-be), ezert forraskent deklaraljuk.
+version: 2
+
+sources:
+  - name: dwh
+    description: "A csillagsema semaja; a pred_delay-t a predikcios job irja."
+    schema: dwh
+    tables:
+      - name: pred_delay
+        description: "Esemeny-szintu keses-predikcio (valoszinuseg + cimke)."

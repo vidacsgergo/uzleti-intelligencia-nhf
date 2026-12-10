@@ -27,3 +27,7 @@ models:
     marts:
       +materialized: table
       +schema: dwh
+    # reports: riport-nezetek a Superset dashboardokhoz (mindig friss)
+    reports:
+      +materialized: view
+      +schema: reports

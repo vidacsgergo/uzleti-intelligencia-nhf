@@ -98,6 +98,22 @@ services:
     command: scheduler
     profiles: [ airflow ]
 
+  superset:
+    build:
+      context: .
+      dockerfile: superset/Dockerfile
+    image: ttpulse-superset
+    container_name: ttpulse-superset
+    environment:
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:-change-me-in-your-own-env}
+      # A Superset sajat metaadata egy SQLite fajlban a /app/superset_home alatt.
+    ports:
+      - "8088:8088"
+    volumes:
+      - ./:/opt/project
+      - superset-home:/app/superset_home
+    profiles: [ superset ]
+
 volumes:
   # A DuckDB tárház és a köztes fájlok a host ./data mappájában élnek,
   # ezért itt most nincs szükség külön nevesített volume-ra.
@@ -105,4 +121,6 @@ volumes:
   placeholder:
     driver: local
   airflow-db-data:
+    driver: local
+  superset-home:
     driver: local
