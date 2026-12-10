@@ -10,6 +10,29 @@
 #   fájlok + a DuckDB tárház itt él), így adatot tudnak átadni egymásnak.
 # - a konfiguráció a `.env` fájlból jön (lásd .env.example).
 
+x-airflow-common: &airflow-common
+  build:
+    context: .
+    dockerfile: airflow/Dockerfile
+  image: ttpulse-airflow
+  environment: &airflow-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@airflow-postgres/airflow
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+    # A pipeline kod es a dbt a projekt-mappabol erheto el.
+    PYTHONPATH: /opt/project
+    DUCKDB_PATH: /opt/project/data/warehouse.duckdb
+    DATA_DIR: /opt/project/data
+    DBT_PROFILES_DIR: /opt/project/dbt
+  volumes:
+    - ./airflow/dags:/opt/airflow/dags
+    - ./airflow/logs:/opt/airflow/logs
+    - ./:/opt/project
+  depends_on:
+    airflow-postgres:
+      condition: service_healthy
+
 services:
   # Ideiglenes placeholder, hogy a Compose-fájl érvényes legyen.
   # Az M1 mérföldkőnél ezt váltja a pipeline/Airflow futtatókörnyezete.
@@ -46,9 +69,40 @@ services:
       - manual
     entrypoint: [ "dbt" ]
 
+  airflow-postgres:
+    image: postgres:16
+    container_name: ttpulse-airflow-db
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - airflow-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD", "pg_isready", "-U", "airflow" ]
+      interval: 10s
+      retries: 5
+    profiles: [ airflow ]
+
+  airflow-webserver:
+    <<: *airflow-common
+    container_name: ttpulse-airflow-web
+    command: webserver
+    ports:
+      - "8080:8080"
+    profiles: [ airflow ]
+
+  airflow-scheduler:
+    <<: *airflow-common
+    container_name: ttpulse-airflow-scheduler
+    command: scheduler
+    profiles: [ airflow ]
+
 volumes:
   # A DuckDB tárház és a köztes fájlok a host ./data mappájában élnek,
   # ezért itt most nincs szükség külön nevesített volume-ra.
   # (Ezt a szakaszt később bővíthetjük, ha pl. Postgres metaadat-DB kell.)
   placeholder:
+    driver: local
+  airflow-db-data:
     driver: local
