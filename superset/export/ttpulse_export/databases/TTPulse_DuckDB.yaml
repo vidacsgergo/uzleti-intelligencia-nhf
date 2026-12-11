@@ -1,0 +1,16 @@
+database_name: TTPulse DuckDB
+sqlalchemy_uri: duckdb:////opt/project/data/warehouse.duckdb?access_mode=read_only
+cache_timeout: null
+expose_in_sqllab: true
+allow_run_async: false
+allow_ctas: false
+allow_cvas: false
+allow_dml: false
+allow_file_upload: false
+extra:
+  metadata_params: {}
+  engine_params: {}
+  metadata_cache_timeout: {}
+  schemas_allowed_for_file_upload: []
+uuid: e705886e-b008-4877-89b5-20cfb43e5691
+version: 1.0.0

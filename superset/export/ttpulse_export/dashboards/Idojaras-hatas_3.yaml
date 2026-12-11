@@ -1,0 +1,163 @@
+dashboard_title: "Id\u0151j\xE1r\xE1s-hat\xE1s"
+description: null
+css: ''
+slug: null
+certified_by: ''
+certification_details: ''
+published: false
+uuid: 67db693e-c16a-475a-87a9-4bee53a2f983
+position:
+  CHART-explore-10-1:
+    children: []
+    id: CHART-explore-10-1
+    meta:
+      chartId: 10
+      height: 50
+      sliceName: "H\u0151m\xE9rs\xE9klet-s\xE1v"
+      uuid: 329e1bb9-a4eb-40fe-8041-1ae7ff548eb8
+      width: 8
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-bgl_rbuQW4RgCnbASiiJy
+    type: CHART
+  CHART-explore-11-1:
+    children: []
+    id: CHART-explore-11-1
+    meta:
+      chartId: 11
+      height: 50
+      sliceName: "Id\u0151j\xE1r\xE1s-\xE9rz\xE9keny \xFAtvonalak"
+      uuid: fd97f3a8-6b4f-43e5-a1d2-c7a57e28004e
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-bgl_rbuQW4RgCnbASiiJy
+    type: CHART
+  CHART-explore-9-1:
+    children: []
+    id: CHART-explore-9-1
+    meta:
+      chartId: 9
+      height: 50
+      sliceName: "H\xF3-hat\xE1s"
+      uuid: 57c65b18-05d3-4ea5-bd9d-dcf72a22907f
+      width: 4
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-bgl_rbuQW4RgCnbASiiJy
+    type: CHART
+  DASHBOARD_VERSION_KEY: v2
+  GRID_ID:
+    children:
+    - ROW-bgl_rbuQW4RgCnbASiiJy
+    - ROW-sHvdERM-Q69aJxnVSOfUk
+    id: GRID_ID
+    parents:
+    - ROOT_ID
+    type: GRID
+  HEADER_ID:
+    id: HEADER_ID
+    meta:
+      text: "Id\u0151j\xE1r\xE1s-hat\xE1s"
+    type: HEADER
+  ROOT_ID:
+    children:
+    - GRID_ID
+    id: ROOT_ID
+    type: ROOT
+  ROW-bgl_rbuQW4RgCnbASiiJy:
+    children:
+    - CHART-explore-9-1
+    - CHART-explore-10-1
+    id: ROW-bgl_rbuQW4RgCnbASiiJy
+    meta:
+      '0': ROOT_ID
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: ROW
+  ROW-sHvdERM-Q69aJxnVSOfUk:
+    children:
+    - CHART-explore-11-1
+    id: ROW-sHvdERM-Q69aJxnVSOfUk
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: ROW
+metadata:
+  chart_configuration:
+    '9':
+      id: 9
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 10
+        - 11
+    '10':
+      id: 10
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 9
+        - 11
+    '11':
+      id: 11
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 9
+        - 10
+  global_chart_configuration:
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded: []
+    chartsInScope:
+    - 9
+    - 10
+    - 11
+  shared_label_colors:
+    AVG(min_delay): '#1FA8C9'
+    AVG(avg_delay_min): '#1FA8C9'
+  color_scheme: ''
+  refresh_frequency: 0
+  color_scheme_domain: []
+  expanded_slices: {}
+  label_colors: {}
+  timed_refresh_immune_slices: []
+  cross_filters_enabled: true
+  default_filters: '{}'
+  native_filter_configuration:
+  - id: NATIVE_FILTER-sk2t7QmhbtNpLipdAGU7_
+    controlValues:
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    name: "M\xF3d"
+    filterType: filter_select
+    targets:
+    - column:
+        name: mode_name
+      datasetUuid: de81b39c-6f73-4c17-b249-e2b1c401ece2
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds: []
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded:
+      - 9
+      - 11
+    type: NATIVE_FILTER
+    description: ''
+version: 1.0.0

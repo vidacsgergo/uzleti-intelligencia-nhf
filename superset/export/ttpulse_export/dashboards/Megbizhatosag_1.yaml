@@ -1,0 +1,217 @@
+dashboard_title: "Megb\xEDzhat\xF3s\xE1g"
+description: null
+css: ''
+slug: null
+certified_by: ''
+certification_details: ''
+published: false
+uuid: 08927fa2-9775-48df-b0c7-43e306987780
+position:
+  CHART-explore-1-1:
+    children: []
+    id: CHART-explore-1-1
+    meta:
+      chartId: 1
+      height: 50
+      sliceName: "\xC1tlagos k\xE9s\xE9s (perc)"
+      uuid: a8212e50-2cb3-4eb6-a9f4-0dd7283c29ba
+      width: 4
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-wfz9dJUAKikfXbYjaOBA2
+    type: CHART
+  CHART-explore-3-1:
+    children: []
+    id: CHART-explore-3-1
+    meta:
+      chartId: 3
+      height: 50
+      sliceName: "K\xE9s\xE9sek ok-kateg\xF3ri\xE1nk\xE9nt"
+      uuid: 73ba468a-afd9-4ffe-8591-f68b236e0ba7
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-wfz9dJUAKikfXbYjaOBA2
+    type: CHART
+  CHART-explore-4-1:
+    children: []
+    id: CHART-explore-4-1
+    meta:
+      chartId: 4
+      height: 50
+      sliceName: "Legrosszabb \xFAtvonalak (sz\u0171rhet\u0151)"
+      uuid: 580f9d74-4cab-4dc0-8a8d-cea7010d75d8
+      width: 8
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-ePmeTNnrBp1BQpmkyw6v0
+    type: CHART
+  DASHBOARD_VERSION_KEY: v2
+  GRID_ID:
+    children:
+    - ROW-wfz9dJUAKikfXbYjaOBA2
+    - ROW-ePmeTNnrBp1BQpmkyw6v0
+    id: GRID_ID
+    parents:
+    - ROOT_ID
+    type: GRID
+  HEADER_ID:
+    id: HEADER_ID
+    meta:
+      text: "Megb\xEDzhat\xF3s\xE1g"
+    type: HEADER
+  ROOT_ID:
+    children:
+    - GRID_ID
+    id: ROOT_ID
+    type: ROOT
+  ROW-ePmeTNnrBp1BQpmkyw6v0:
+    children:
+    - CHART-explore-3-1
+    id: ROW-ePmeTNnrBp1BQpmkyw6v0
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: ROW
+  ROW-wfz9dJUAKikfXbYjaOBA2:
+    children:
+    - CHART-explore-1-1
+    - CHART-explore-4-1
+    id: ROW-wfz9dJUAKikfXbYjaOBA2
+    meta:
+      '0': ROOT_ID
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: ROW
+metadata:
+  chart_configuration:
+    '3':
+      id: 3
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 1
+        - 4
+    '4':
+      id: 4
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 1
+        - 3
+  global_chart_configuration:
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded: []
+    chartsInScope:
+    - 1
+    - 3
+    - 4
+  shared_label_colors:
+    COUNT(delay_key): '#1FA8C9'
+  timed_refresh_immune_slices: []
+  expanded_slices: {}
+  refresh_frequency: 0
+  color_scheme: ''
+  label_colors: {}
+  color_scheme_domain: []
+  cross_filters_enabled: true
+  native_filter_configuration:
+  - id: NATIVE_FILTER-7jss2mrZMEKoPfvXAUNxy
+    controlValues:
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    name: "M\xF3d"
+    filterType: filter_select
+    targets:
+    - column:
+        name: mode_name
+      datasetUuid: de81b39c-6f73-4c17-b249-e2b1c401ece2
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds: []
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded:
+      - 2
+    type: NATIVE_FILTER
+    description: ''
+    chartsInScope:
+    - 1
+    - 3
+    tabsInScope: []
+  - id: NATIVE_FILTER-b0jpF8a_rFzQWcgX9kF9J
+    controlValues:
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    name: "\xC9vszak"
+    filterType: filter_select
+    targets:
+    - column:
+        name: season
+      datasetUuid: de81b39c-6f73-4c17-b249-e2b1c401ece2
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds: []
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded:
+      - 2
+    type: NATIVE_FILTER
+    description: ''
+    chartsInScope:
+    - 1
+    - 3
+    tabsInScope: []
+  - id: NATIVE_FILTER-NHsivkNpWYHBJP0QGMHD9
+    controlValues:
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    name: "Ok-kateg\xF3ria"
+    filterType: filter_select
+    targets:
+    - column:
+        name: cause_category
+      datasetUuid: de81b39c-6f73-4c17-b249-e2b1c401ece2
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds: []
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded:
+      - 2
+    type: NATIVE_FILTER
+    description: ''
+    chartsInScope:
+    - 1
+    - 3
+    - 4
+    tabsInScope: []
+  default_filters: '{}'
+version: 1.0.0
