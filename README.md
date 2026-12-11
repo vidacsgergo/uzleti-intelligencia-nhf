@@ -94,7 +94,9 @@ docker compose run --rm dbt test                                   # dbt adattes
 
 ## Dokumentáció
 
+- Architektúra-ábra (adatfolyam): [`docs/architektura.md`](docs/architektura.md)
 - Részletes megvalósítási terv és döntésnapló: [`docs/PLAN.md`](docs/PLAN.md)
+- Beadandó dokumentáció: [`docs/DOKUMENTACIO.md`](docs/DOKUMENTACIO.md)
 - Superset dashboardok és reprodukálás: [`superset/README.md`](superset/README.md)
 
 ## Főbb következtetések
